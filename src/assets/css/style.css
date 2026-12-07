@@ -624,6 +624,29 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .article__figure img { margin-inline: auto; max-height: 560px; width: auto; border-radius: 18px; border: 2px solid var(--brun); box-shadow: var(--ombre-petite); }
 .article__puce { padding-left: 1.2em; position: relative; }
 .article__puce::before { content: '✦'; position: absolute; left: 0; color: var(--rose); }
+.article__citation { margin: 2.25rem 0; padding: 1.4rem 1.6rem; border: var(--bord); border-radius: 22px; background: var(--violet-clair); box-shadow: var(--ombre-petite); }
+.article__citation blockquote p { margin: 0; font-style: italic; }
+.article .article__citation figcaption { margin-top: .8rem; text-align: right; font: 600 1rem var(--titre); color: var(--violet); opacity: 1; }
+.article .article__citation figcaption::before { content: '— '; }
+/* Publication Instagram en fin d'article */
+.carte-insta {
+  position: relative; display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: clamp(1.2rem, 3vw, 2rem); align-items: center;
+  margin: 3rem 0 0; padding: clamp(1rem, 2.5vw, 1.4rem); border: var(--bord); border-radius: var(--rayon);
+  background: var(--rose-clair); box-shadow: var(--ombre); transition: transform .25s cubic-bezier(.34, 1.56, .64, 1), box-shadow .25s;
+}
+.carte-insta:hover { transform: translateY(-4px) rotate(-.6deg); box-shadow: 9px 10px 0 var(--brun); }
+.carte-insta__visuel img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; border: 2px solid var(--brun); background: #fff; transform: rotate(-3deg); }
+.carte-insta__texte { font-size: 1rem; line-height: 1.6; }
+.carte-insta__texte p { margin: 0 0 1rem; }
+.carte-insta .surtitre { margin-bottom: .6rem; color: var(--brun); }
+.carte-insta .surtitre::before { color: var(--violet); }
+.carte-insta__titre { font: 600 clamp(1.3rem, 2.4vw, 1.6rem)/1.2 var(--titre); }
+.carte-insta__titre a { text-decoration: none; }
+.carte-insta:hover .btn { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--brun); }
+@media (max-width: 560px) {
+  .carte-insta { grid-template-columns: 1fr; }
+  .carte-insta__visuel { max-width: 220px; margin: .5rem auto 0; }
+}
 .sources { margin-top: 3rem; border: var(--bord); border-radius: 22px; background: var(--blanc-casse); }
 .sources summary { cursor: pointer; padding: 1rem 1.4rem; font: 600 1.15rem var(--titre); list-style: none; display: flex; justify-content: space-between; }
 .sources summary::-webkit-details-marker { display: none; }

@@ -16,7 +16,7 @@ Tous les textes sont dans `src/data/` :
 | `prestations.mjs` | Prestations, tarifs, **tarifs solidaires** (à remplir : `null` = « à définir »), services aux maisons d'édition, logos des maisons |
 | `livres.mjs` | Portfolio (`accueil: true` = affiché dans la mosaïque de l'accueil) et « Mais aussi… » |
 | `autres.mjs` | Présentation, **témoignages** (`texte: null` = carte « à venir »), partenaires, masterclass & rencontres |
-| `articles.json` | Les articles de « Mes recherches » (repris de l'ancien site) |
+| `articles.json` | Les articles de « Mes recherches » (repris de l'ancien site). Chaque bloc du corps a un type `t` : `p` (paragraphe), `h` (intertitre), `img`, `li` (puce), `citation` (avec `auteur` facultatif) ou `instagram` (carte vers une publication : `url`, `image`, `titre`, `text`) |
 
 Les images sont dans `src/assets/img/` (couvertures dans `livres/`, au format `.webp` ou `.jpg`).
 Les illustrations « en fil » du bandeau sont dessinées en SVG dans `src/partials/illustrations.svg`.

@@ -58,6 +58,23 @@ const carteArticle = (a, r, { grande = false } = {}) => html`<article class="tui
   </div>
 </article>`;
 
+// Citation en exergue dans un article (auteur facultatif)
+const citation = (b) => html`<figure class="article__citation">
+  <blockquote><p>${esc(b.text)}</p></blockquote>
+  ${b.auteur ? `<figcaption>${esc(b.auteur)}</figcaption>` : ''}
+</figure>`;
+
+// Publication Instagram liée à un article. Pas de script Meta (cookies, poids) : une carte et un lien.
+const carteInstagram = (b, r) => html`<aside class="carte-insta" aria-label="Publication Instagram">
+  <div class="carte-insta__visuel">${img(r, 'articles/' + b.image, b.alt)}</div>
+  <div class="carte-insta__texte">
+    <p class="surtitre">Le carrousel sur Instagram</p>
+    <p class="carte-insta__titre"><a class="lien-etendu" href="${b.url}" rel="noopener">${esc(b.titre)}<span class="visuellement-cache"> (publication Instagram)</span></a></p>
+    <p>${esc(b.text)}</p>
+    <span class="btn btn--violet" aria-hidden="true">Voir la publication</span>
+  </div>
+</aside>`;
+
 const logosMaisons = (r) => html`<ul class="logos">
   ${maisons.references.map(
     (m) => html`<li class="logos__item">
@@ -610,7 +627,11 @@ const pagesArticles = articles.map((a) => ({
           ? `<figure class="article__figure">${img(r, 'articles/' + b.src, b.alt)}${b.alt ? `<figcaption>${esc(b.alt)}</figcaption>` : ''}</figure>`
           : b.t === 'li'
             ? `<p class="article__puce">${esc(b.text)}</p>`
-            : `<p>${esc(b.text)}</p>`
+            : b.t === 'citation'
+              ? citation(b)
+              : b.t === 'instagram'
+                ? carteInstagram(b, r)
+                : `<p>${esc(b.text)}</p>`
     )}
     ${a.sources.length
       ? html`<details class="sources"><summary>Sources (${a.sources.length})</summary><ul>${a.sources.map((s) => `<li>${lier(s)}</li>`)}</ul></details>`
