@@ -747,7 +747,7 @@ const page404 = {
   corps: () => html`
 <section class="section page-404">
   <div class="conteneur centre">
-    ${ill('i-serpent', 'ill--geante')}
+    ${ill('i-labyrinthe', 'ill--geante')}
     <h1>Perdu·e dans le labyrinthe ?</h1>
     <p>Même le Minotaure ne retrouve pas cette page. Elle a peut-être changé d'adresse avec la nouvelle version du site.</p>
     <p><a class="btn btn--violet btn--grand" href="${site.url}">Retour à l'accueil</a></p>

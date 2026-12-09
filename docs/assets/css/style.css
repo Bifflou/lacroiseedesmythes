@@ -689,7 +689,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 /* Mentions légales, 404 */
 .texte-legal h2 { font-size: 1.5rem; margin-top: 1.8em; }
-.page-404 .ill--geante { position: static; width: 180px; height: 180px; margin: 0 auto 1rem; color: var(--violet); }
+.page-404 .ill--geante { position: static; width: 210px; height: 210px; margin: 0 auto 1rem; color: var(--violet); }
 
 /* ==========================================================================
    Pied de page
