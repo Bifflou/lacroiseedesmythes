@@ -13,8 +13,9 @@ export const vague = (cls = '') => `<svg class="vague ${cls}" aria-hidden="true"
 
 // Frise d'illustrations du bandeau : dessin en fil + rond de couleur
 const frise = [
-  ['i-meduse', 'violet'], ['i-plume', 'vert'], ['i-livre', 'rose'], ['i-colonne', 'vert'], ['i-amphore', 'violet'],
-  ['i-oeil', 'rose'], ['i-laurier', 'vert'], ['i-lune', 'violet'], ['i-serpent', 'rose'], ['i-encrier', 'vert'],
+  // La frise est calée à droite et rognée à gauche quand la place manque : l'emblème (Méduse) va donc en dernier
+  ['i-plume', 'vert'], ['i-livre', 'rose'], ['i-colonne', 'vert'], ['i-amphore', 'violet'], ['i-oeil', 'rose'],
+  ['i-laurier', 'vert'], ['i-lune', 'violet'], ['i-serpent', 'rose'], ['i-encrier', 'vert'], ['i-meduse', 'violet'],
 ];
 
 function lienMenu(item, r, actif) {
